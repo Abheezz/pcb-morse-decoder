@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>PCB Morse Decoder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="terminal">
+    <div class="terminal-header">
+      <span>DECODED OUTPUT</span>
+      <span>BUFFER: <span id="bufferDisplay" class="live-buffer">---</span></span>
+    </div>
+    <div id="outputText" class="output-text"></div>
+  </div>
+
+  <div class="pcb-card">
+    <svg viewBox="0 0 360 450" id="morseTree">
+      <!-- Title & Mounting Hole -->
+      <text x="115" y="34" fill="#e5c97b" font-family="Arial, sans-serif" font-weight="900" font-size="22" text-anchor="middle">MORSE</text>
+      <text x="265" y="54" fill="#e5c97b" font-family="Arial, sans-serif" font-weight="900" font-size="22" text-anchor="middle">CODE</text>
+      <circle cx="328" cy="34" r="12" fill="#0b0b0c" stroke="#e5c97b" stroke-width="3"/>
+
+      <!-- Antenna Root -->
+      <path d="M205 55 L225 55 L215 72 Z" fill="none" stroke="#e5c97b" stroke-width="2.5"/>
+      <line x1="215" y1="55" x2="215" y2="85" stroke="#e5c97b" stroke-width="2.5"/>
+
+      <!-- Main Horizontal Top Bus (O - M - T - Root - E - I - S - H) -->
+      <line x1="45" y1="85" x2="320" y2="85" class="trace"/>
+
+      <!-- Left Trunk (from T down to N -> D -> B / X) -->
+      <line x1="165" y1="85" x2="165" y2="335" class="trace"/>
+      <!-- M branch down to G -> Z / Q -->
+      <line x1="115" y1="85" x2="115" y2="175" class="trace"/>
+      <line x1="65" y1="130" x2="115" y2="130" class="trace"/>
+      <!-- N branch left to K -> C / Y -->
+      <line x1="65" y1="225" x2="165" y2="225" class="trace"/>
+      <line x1="115" y1="225" x2="115" y2="270" class="trace"/>
+      <!-- D branch left to X -->
+      <line x1="105" y1="335" x2="165" y2="335" class="trace"/>
+      <line x1="165" y1="335" x2="145" y2="380" class="trace"/>
+
+      <!-- Right Trunk (from E down to A -> W -> J / P) -->
+      <line x1="230" y1="85" x2="230" y2="345" class="trace"/>
+      <!-- I branch down to U -> F / V -->
+      <!-- I branch down to U -> F, and S branch down to V -->
+      <line x1="265" y1="85" x2="265" y2="195" class="trace"/>
+      <line x1="295" y1="85" x2="295" y2="145" class="trace"/>
+      <!-- A branch right to R -> L -->
+      <line x1="230" y1="255" x2="315" y2="255" class="trace"/>
+      <!-- W branch right to P & down to J -->
+      <line x1="230" y1="345" x2="275" y2="345" class="trace"/>
+      <line x1="230" y1="345" x2="220" y2="395" class="trace"/>
+
+      <!-- Nodes Container (Populated dynamically by script.js) -->
+      <g id="nodesLayer"></g>
+
+      <!-- Bottom Sounder Icon -->
+      <g transform="translate(135, 415)" stroke="#e5c97b" stroke-width="2.5" fill="none">
+        <circle cx="0" cy="0" r="8"/>
+        <path d="M-14 -8 A 16 16 0 0 0 -14 8"/>
+        <path d="M-21 -13 A 24 24 0 0 0 -21 13"/>
+        <path d="M14 -8 A 16 16 0 0 1 14 8"/>
+        <path d="M21 -13 A 24 24 0 0 1 21 13"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="controls">
+    <button id="morseBtn">
+      MORSE KEY
+      <small>Tap (.) / Hold (-)</small>
+    </button>
+    <button id="spaceBtn">
+      SPACE
+      <small>Hold = Backspace</small>
+    </button>
+    <button id="clearBtn">
+      CLR
+      <small>Reset</small>
+    </button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
